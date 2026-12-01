@@ -174,6 +174,9 @@
 
   # メッシュVPN。初回は `sudo tailscale up` でログインが必要。
   services.tailscale.enable = true;
+  # pve が広報する家の LAN (192.168.11.0/24) へのルートを受け取れるようにする。
+  # 受け取り自体は `sudo tailscale set --accept-routes` で有効化する。
+  services.tailscale.useRoutingFeatures = "client";
 
   # スマホ (Android) との USB なしデータ受け渡し。どちらも同一 LAN 上で相手を自動検出する。
   # 学校の Wi-Fi は端末間通信が遮断されるので、そこでは Tailscale の IP を手入力して繋ぐ。
