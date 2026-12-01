@@ -29,6 +29,8 @@
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
+  # Tailscale の MagicDNS (ssh pve など) を NetworkManager と共存させるため。
+  services.resolved.enable = true;
 
   hardware.bluetooth.enable = true;
 
