@@ -6,6 +6,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./syncthing.nix ];
+
   home.packages = with pkgs; [
 
     # CLI / dev
