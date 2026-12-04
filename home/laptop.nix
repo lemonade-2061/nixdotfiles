@@ -21,6 +21,8 @@ let
     # 学内プリンター (iogate3 / RICOH SP C840)。詳細は ~/nixos/kit-printer.md
     kprint = "lp -d netpr01c";          # kprint ファイル で送信
     kpq = "lpstat -W not-completed -o"; # 詰まっていないか確認
+    # Windows 11 VM (pve VM107, 192.168.11.207) へリモートデスクトップ。外出先でも Tailscale 経由で届く。
+    win = "xfreerdp3 /v:192.168.11.207 /u:SweetLemon /d:. /cert:ignore /dynamic-resolution +clipboard /sound /gfx:AVC420 /drive:home,$HOME";
   };
 in
 {
@@ -38,6 +40,7 @@ in
   home.packages = with pkgs; [
 
     gcc          # treesitter などのネイティブビルド用Cコンパイラ
+    freerdp      # xfreerdp3: Windows VM へのリモートデスクトップ (alias win)
     # ShojiWM のターミナル背景切り替え。本体は設定ディレクトリ側 (git 管理) に置き、
     # ここは PATH に出す入口だけ。中身を変えても rebuild は要らない
     (writeShellScriptBin "shoji" ''exec "$HOME/.config/shojiwm/bin/shoji" "$@"'')
