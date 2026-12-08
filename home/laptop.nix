@@ -41,9 +41,6 @@ in
 
     gcc          # treesitter などのネイティブビルド用Cコンパイラ
     freerdp      # xfreerdp3: Windows VM へのリモートデスクトップ (alias win)
-    # ShojiWM のターミナル背景切り替え。本体は設定ディレクトリ側 (git 管理) に置き、
-    # ここは PATH に出す入口だけ。中身を変えても rebuild は要らない
-    (writeShellScriptBin "shoji" ''exec "$HOME/.config/shojiwm/bin/shoji" "$@"'')
     # claude-code / codex は stable (26.05) が 2026-08 で凍結され backport も
     # ないので unstable から取る。
     pkgs-unstable.claude-code
