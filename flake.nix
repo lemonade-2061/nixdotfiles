@@ -2,7 +2,7 @@
   description = "lemonade's NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Android Studio だけ unstable から取るための入力 (home/laptop.nix 参照)。
     # nixpkgs は安定ブランチに Android Studio のメジャー更新を backport しない
@@ -11,7 +11,7 @@
     shojiwm.url = "github:bea4dev/ShojiWM";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

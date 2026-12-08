@@ -146,6 +146,7 @@ in
   # カーソルテーマ（Bibata-Modern-Classic）。
   # GTK / X11(XWayland) / コンポジタすべてに XCURSOR_* を通す。
   home.pointerCursor = {
+    enable = true;
     name = "Bibata-Modern-Classic";
     package = pkgs.bibata-cursors;
     size = 24;
@@ -329,16 +330,32 @@ in
     tray = "never";
   };
 
-  # polkit 認証エージェント。GUI からの管理者権限要求のダイアログ担当。
-  # パッケージは bin/ を持たず libexec 配下のみなので直接パスを指定。
-  systemd.user.services.hyprpolkitagent = {
+  # ShojiWM は graphical-session.target を立てないので、起動時に
+  # ~/.config/shojiwm/src/index.tsx からこの target を start して立てる。
+  # 26.11 の xdg-desktop-portal は Requisite=graphical-session.target なので、
+  # これがないと portal (画面共有など) が起動しない。下の polkit エージェントや
+  # udiskie も graphical-session.target 待ち。
+  systemd.user.targets.shojiwm-session = {
     Unit = {
-      Description = "Hyprland polkit authentication agent";
+      Description = "ShojiWM session";
+      BindsTo = [ "graphical-session.target" ];
+      Wants = [ "graphical-session-pre.target" ];
+      After = [ "graphical-session-pre.target" ];
+    };
+  };
+
+  # polkit 認証エージェント。GUI からの管理者権限要求のダイアログ担当。
+  # hyprpolkitagent は hyprtoolkit が wl_compositor v6 を要求し、v5 までの
+  # ShojiWM ではアサーションで落ち続けるため、GTK3 の polkit_gnome を使う。
+  # パッケージは bin/ を持たず libexec 配下のみなので直接パスを指定。
+  systemd.user.services.polkit-gnome-agent = {
+    Unit = {
+      Description = "polkit-gnome authentication agent";
       After = [ "graphical-session.target" ];
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
-      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
       Restart = "on-failure";
       RestartSec = 2;
     };
